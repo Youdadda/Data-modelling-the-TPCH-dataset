@@ -24,7 +24,7 @@ final as (
         c.customer_comment
     from customers c
     left join nation n on c.customer_nation_key = n.nation_key
-    join region r on n.region_key = r.region_key
+    left join region r on n.region_key = r.region_key
 
 
 )
