@@ -8,7 +8,7 @@ with source as (
 renamed as (
 
     select
-        l_orderkey as linetiem_order_key,
+        l_orderkey as lineitem_order_key,
         l_partkey as lineitem_part_key,
         l_suppkey as lineitem_supplier_key,
         l_linenumber as lineitem_line_number,
