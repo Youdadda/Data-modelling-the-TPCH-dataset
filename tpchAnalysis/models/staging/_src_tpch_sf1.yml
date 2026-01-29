@@ -1,0 +1,13 @@
+sources:
+  - name: TPCH
+    database: SNOWFLAKE_SAMPLE_DATA  
+    schema: TPCH_SF1  
+    tables:
+      - name: customer
+      - name: LINEITEM
+      - name: nation
+      - name: orders
+      - name: part
+      - name: partsupp
+      - name: region
+      - name: supplier
