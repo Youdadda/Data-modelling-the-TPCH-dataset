@@ -1,0 +1,63 @@
+version: 2
+
+models:
+
+  - name: dim_customers
+    description: Customer dimension table with geographic information
+    columns:
+      - name: customer_key
+        description: Unique customer identifier
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_part
+    description: Part dimension table
+    columns:
+      - name: part_key
+        description: Unique part identifier
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_supplier
+    description: Supplier dimension table with geographic information
+    columns:
+      - name: supplier_key
+        description: Unique supplier identifier
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Orders fact table with pricing and profitability
+    columns:
+      - name: order_key
+        description: Unique order identifier
+        tests:
+          - not_null
+      - name: order_customer_key
+        description: Foreign key to customer dimension
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_key
+      - name: lineitem_part_key
+        description: Foreign key to part dimension
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_part')
+              field: part_key
+      - name: lineitem_supplier_key
+        description: Foreign key to supplier dimension
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_supplier')
+              field: supplier_key
+      - name: order_profit
+        description: Calculated order profit
+        tests:
+          - not_null

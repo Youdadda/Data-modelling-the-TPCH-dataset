@@ -1,0 +1,84 @@
+version: 2
+
+models:
+
+  - name: int_tpch_sf1__customer_geography
+    description: Customers enriched with geographic information (nation and region)
+    columns:
+      - name: customer_key
+        description: Unique customer identifier
+        tests:
+          - unique
+          - not_null
+      - name: customer_nation_key
+        description: Foreign key to nation
+        tests:
+          - not_null
+      - name: region_key
+        description: Foreign key to region
+        
+
+  - name: int_tpch_sf1__order_pricings
+    description: Orders with line items and calculated pricing
+    columns:
+      - name: order_item_key
+        description: Unique surrogate key for order-item combination
+        tests:
+          - unique
+          - not_null
+      - name: order_key
+        description: Foreign key to order
+        tests:
+          - not_null
+      - name: order_customer_key
+        description: Foreign key to customer
+        tests:
+          - not_null
+      - name: item_price
+        description: Calculated item price with discount and tax
+        tests:
+          - not_null
+      - name: lineitem_part_key
+        description: Foreign key to part
+        tests:
+          - not_null
+      - name: lineitem_supplier_key
+        description: Foreign key to supplier
+        tests:
+          - not_null
+
+  - name: int_tpch_sf1__supplier_geography
+    description: Suppliers enriched with geographic information (nation and region)
+    columns:
+      - name: supplier_key
+        description: Unique supplier identifier
+        tests:
+          - unique
+          - not_null
+      - name: nation_key
+        description: Foreign key to nation
+        tests:
+          - not_null
+      - name: region_key
+        description: Foreign key to region
+
+  - name: int_tpch_sf1__supply_cost
+    description: Part-supplier combinations with supply cost
+    columns:
+      - name: supply_cost_key
+        description: Unique surrogate key for supply cost
+        tests:
+          - unique
+          - not_null
+      - name: part_key
+        description: Foreign key to part
+        tests:
+          - not_null
+      - name: supplier_key
+        description: Foreign key to supplier
+        tests:
+          - not_null
+      - name: supply_cost
+        description: Cost of supply from supplier
+        tests:
+          - not_null

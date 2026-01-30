@@ -1,0 +1,1 @@
+select * from {{ref('int_tpch_sf1__customer_geography')}}

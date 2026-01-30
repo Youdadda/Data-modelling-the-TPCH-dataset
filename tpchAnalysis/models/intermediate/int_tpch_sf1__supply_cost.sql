@@ -7,7 +7,7 @@ final as (
     {{ dbt_utils.generate_surrogate_key(['part_key', 'supplier_key']) }} as supply_cost_key,
         part_key,
         supplier_key,
-        supply_cost
-    from part_supplier 
+        supply_cost,
+    from part_supplier ps 
 )
 select * from final

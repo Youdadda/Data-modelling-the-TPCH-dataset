@@ -11,9 +11,12 @@ final as (
         o.order_key,
         o.order_customer_key,
         l.lineitem_extended_price * (1 -l.lineitem_discount) * (1 + l.lineitem_tax) as item_price,
+        l.lineitem_discount as discount,
+        l.lineitem_tax as tax,
         l.lineitem_part_key,
         l.lineitem_line_number,
         l.lineitem_supplier_key,
+        l.lineitem_quantity,
         o.order_date,
 
     from orders o
