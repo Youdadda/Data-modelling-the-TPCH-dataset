@@ -36,28 +36,25 @@ models:
         description: Unique order identifier
         tests:
           - not_null
-      - name: order_customer_key
+      - name: customer_key
         description: Foreign key to customer dimension
         tests:
           - not_null
           - relationships:
               to: ref('dim_customers')
               field: customer_key
-      - name: lineitem_part_key
+      - name: part_key
         description: Foreign key to part dimension
         tests:
           - not_null
           - relationships:
               to: ref('dim_part')
               field: part_key
-      - name: lineitem_supplier_key
+      - name: supplier_key
         description: Foreign key to supplier dimension
         tests:
           - not_null
           - relationships:
               to: ref('dim_supplier')
               field: supplier_key
-      - name: order_profit
-        description: Calculated order profit
-        tests:
-          - not_null
+      

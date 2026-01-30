@@ -1,13 +1,22 @@
 sources:
   - name: TPCH
+    description: TPC-H (Transaction Processing Performance Council) Benchmark Dataset SF1 (Scale Factor 1) containing 1GB of raw transaction data for performance testing and analysis
     database: SNOWFLAKE_SAMPLE_DATA  
     schema: TPCH_SF1  
     tables:
       - name: customer
+        description: Customer master data containing customer information, addresses, and account balances
       - name: LINEITEM
+        description: Order line items detailing individual products ordered, quantities, pricing, and shipment information
       - name: nation
+        description: Nation reference table containing nation codes and names mapped to regions
       - name: orders
+        description: Customer orders containing order keys, dates, order status, and totals
       - name: part
+        description: Parts catalog containing product information including names, manufacturers, types, and pricing
       - name: partsupp
+        description: Part-supplier relationships containing supply costs and available quantities
       - name: region
+        description: Geographic regions containing region identifiers and names for hierarchical geographic analysis
       - name: supplier
+        description: Supplier master data containing supplier information, addresses, contact information, and account balances

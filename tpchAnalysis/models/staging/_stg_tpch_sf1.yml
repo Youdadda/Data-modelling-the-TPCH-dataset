@@ -3,24 +3,33 @@ version: 2
 models:
  
   - name: stg_tpch_sf1__orders
+    description: Staged customer orders with consistent naming and initial data quality checks
     columns:
       - name: order_key
+        description: Unique identifier for each order
         tests:
           - unique
           - not_null
       - name: order_customer_key
+        description: Foreign key reference to the customer who placed the order
         tests:
           - not_null
           - relationships:
               to: ref('stg_tpch_sf1__customer')
               field: customer_key
       - name: order_status
+        description: Current status of the order (O=Open, F=Fulfilled, P=Pending)
         tests:
           - accepted_values:
-              values: ['O', 'F', 'P'] 
+              values: ['O', 'F', 'P']
+      - name: order_date
+        description: Date when the order was placed
+      - name: lineitem_quantity
+        description: Quantity of items ordered
 
 
   - name: stg_tpch_sf1__lineitem
+    description: Staged order line items with individual product details per order
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -28,61 +37,107 @@ models:
             - lineitem_line_number
     columns:
       - name: lineitem_order_key
+        description: Foreign key reference to the parent order
         tests:
           - not_null
           - relationships:
               to: ref('stg_tpch_sf1__orders')
               field: order_key
       - name: lineitem_part_key
+        description: Foreign key reference to the product/part
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__part')
               field: part_key
       - name: lineitem_supplier_key
+        description: Foreign key reference to the supplier fulfilling this line item
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__supplier')
               field: supplier_key
+      - name: lineitem_line_number
+        description: Sequential line number within the order
+      - name: lineitem_quantity
+        description: Quantity ordered for this line item
+      - name: lineitem_extended_price
+        description: Total price before discount and tax
+      - name: lineitem_discount
+
       - name: lineitem_return_flag
+        description: "{doc('return_flag')}"
         tests:
           - accepted_values:
-              values: ['N', 'R', 'A'] 
+              values: ['N', 'R', 'A']
+      
 
 
   - name: stg_tpch_sf1__customer
+    description: Staged customer master data with geographic reference
     columns:
       - name: customer_key
+        description: Unique identifier for each customer
         tests:
           - unique
           - not_null
+      - name: customer_name
+        description: Customer's business name
+      - name: customer_address
+        description: Customer's physical address
       - name: customer_nation_key
+        description: Foreign key reference to the customer's nation
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__nation')
               field: nation_key
+      
+      - name: customer_market_segment
+        description: Market segment classification for the customer
+
 
 
   - name: stg_tpch_sf1__part
+    description: Staged product/part master data
     columns:
       - name: part_key
+        description: Unique identifier for each product/part
         tests:
           - unique
           - not_null
+      - name: part_name
+        description: Product/part name
+      
+      - name: part_type
+        description: Product type or category
+      - name: part_size
+        description: Size of the product
+      - name: part_container
+        description: Container or packaging type
+      - name: part_comment
+        description: Additional product information or comments
 
   - name: stg_tpch_sf1__supplier
+    description: Staged supplier master data with geographic reference
     columns:
       - name: supplier_key
+        description: Unique identifier for each supplier
         tests:
           - unique
           - not_null
+      - name: name
+        description: Supplier's business name
+      - name: address
+        description: Supplier's physical address
       - name: nation_key
+        description: Foreign key reference to the supplier's nation
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__nation')
               field: nation_key
 
 
+
   - name: stg_tpch_sf1__partsupp
+    description: Staged part-supplier relationships with supply cost information
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -90,31 +145,49 @@ models:
             - supplier_key
     columns:
       - name: part_key
+        description: Foreign key reference to the product/part
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__part')
               field: part_key
       - name: supplier_key
+        description: Foreign key reference to the supplier
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__supplier')
               field: supplier_key
+      - name: supply_cost
+        description: Cost to procure this part from this supplier
+
 
   - name: stg_tpch_sf1__nation
+    description: Staged nation reference data with region mapping
     columns:
       - name: nation_key
+        description: Unique identifier for each nation
         tests:
           - unique
           - not_null
+      - name: name
+        description: Nation name
       - name: region_key
+        description: Foreign key reference to the region containing this nation
         tests:
           - relationships:
               to: ref('stg_tpch_sf1__region')
               field: region_key
+      - name: comment
+        description: Additional information about the nation
 
   - name: stg_tpch_sf1__region
+    description: Staged geographic region reference data
     columns:
       - name: region_key
+        description: Unique identifier for each region
         tests:
           - unique
           - not_null
+      - name: region_name
+        description: Name of the geographic region
+      - name: comment
+        description: Additional information about the region

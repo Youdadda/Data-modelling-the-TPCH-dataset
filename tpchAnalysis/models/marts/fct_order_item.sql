@@ -9,10 +9,12 @@ supply as (
 final as (
     select o.order_key,
         o.order_date,
-        o.order_customer_key,
-        o.lineitem_part_key,
-        o.lineitem_supplier_key,
-        o.item_price- (s.supply_cost * o.lineitem_quantity) as order_profit
+        o.order_customer_key as customer_key,
+        o.lineitem_part_key as part_key,
+        o.lineitem_supplier_key as supplier_key,
+        o.item_price as gross_revenue, 
+        s.supply_cost * o.lineitem_quantity as total_cost,
+        o.item_price- (s.supply_cost * o.lineitem_quantity) as gross_profit
 
     from orders o
     join supply s on o.lineitem_part_key = s.part_key
