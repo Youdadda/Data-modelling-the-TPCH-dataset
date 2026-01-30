@@ -1,0 +1,120 @@
+version: 2
+
+models:
+ 
+  - name: stg_tpch_sf1__orders
+    columns:
+      - name: order_key
+        tests:
+          - unique
+          - not_null
+      - name: order_customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_tpch_sf1__customer')
+              field: customer_key
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['O', 'F', 'P'] 
+
+
+  - name: stg_tpch_sf1__lineitem
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - lineitem_order_key
+            - lineitem_line_number
+    columns:
+      - name: lineitem_order_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_tpch_sf1__orders')
+              field: order_key
+      - name: lineitem_part_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__part')
+              field: part_key
+      - name: lineitem_supplier_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__supplier')
+              field: supplier_key
+      - name: lineitem_return_flag
+        tests:
+          - accepted_values:
+              values: ['N', 'R', 'A'] 
+
+
+  - name: stg_tpch_sf1__customer
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: customer_nation_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__nation')
+              field: nation_key
+
+
+  - name: stg_tpch_sf1__part
+    columns:
+      - name: part_key
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_tpch_sf1__supplier
+    columns:
+      - name: supplier_key
+        tests:
+          - unique
+          - not_null
+      - name: nation_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__nation')
+              field: nation_key
+
+
+  - name: stg_tpch_sf1__partsupp
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - part_key
+            - supplier_key
+    columns:
+      - name: part_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__part')
+              field: part_key
+      - name: supplier_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__supplier')
+              field: supplier_key
+
+  - name: stg_tpch_sf1__nation
+    columns:
+      - name: nation_key
+        tests:
+          - unique
+          - not_null
+      - name: region_key
+        tests:
+          - relationships:
+              to: ref('stg_tpch_sf1__region')
+              field: region_key
+
+  - name: stg_tpch_sf1__region
+    columns:
+      - name: region_key
+        tests:
+          - unique
+          - not_null
